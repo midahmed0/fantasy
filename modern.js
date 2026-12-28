@@ -25,8 +25,10 @@
     'input[type=checkbox]:checked{background-color:var(--ac);border-color:var(--ac);background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%230B0F19\' stroke-width=\'3.4\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M5 12.5l4.5 4.5L19 7.5\'/%3E%3C/svg%3E")}',
     'input[type=checkbox]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}input[type=checkbox]:disabled{opacity:.45;cursor:not-allowed}',
     /* خط أصغر وأسماء كاملة */
-    '.tbl-sc td,.tbl-sc th,.mini-t td,.mini-t th{white-space:normal;word-break:break-word;text-overflow:clip;overflow:visible;max-width:none}',
+    '.tbl-sc td,.tbl-sc th,.mini-t td,.mini-t th{white-space:normal;word-break:normal;overflow-wrap:break-word;text-overflow:clip;overflow:visible;max-width:none}',
     '.tbl-sc table,.mini-t{font-size:12.5px}',
+    /* الرقم دايمًا في سطر واحد: الاسم هو اللي بينزل سطر، ولو المساحة ماكفتش الجدول بيتسحب بالعرض */
+    '.tbl-sc .tm-st td:not(.l),.tbl-sc .mini-t td .n{white-space:nowrap}.tbl-sc .tm-st td:not(.l){font-variant-numeric:tabular-nums;unicode-bidi:plaintext}',
     /* قايمة منسدلة فيها بحث */
     '.dd{position:relative}.dd-b{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--ln);background:var(--s1);color:var(--tx);font:inherit;cursor:pointer;text-align:start}',
     '.dd.open .dd-b{border-color:var(--ac)}.dd-t{display:grid;min-width:0}.dd-t small{color:var(--mu);font-size:10.5px;font-weight:500}.dd-t b{font-size:13px;font-weight:700;line-height:1.35;word-break:break-word}.dd-b svg{flex:none;opacity:.7;transition:transform .15s}.dd.open .dd-b svg{transform:rotate(180deg)}',
