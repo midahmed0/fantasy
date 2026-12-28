@@ -128,7 +128,7 @@ body.dro #drawer{transform:none}body.dro #scrim{opacity:1;pointer-events:auto}
 .empty{padding:40px 16px;text-align:center;color:var(--mu)}
 .embed{width:100%;height:calc(100vh - 60px - var(--safe-t));border:0;background:var(--bg)}
 .shotw{position:fixed;left:-20000px;top:0;width:520px;padding:18px;background:var(--bg);color:var(--tx)}
-.shotw h2{margin:0 0 4px;font-size:18px;font-weight:600}.shotw .ft2{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--mu)}
+.shotw h2{margin:0 0 8px;font-size:18px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;width:0;min-width:100%;text-align:start}.shotw .ft2{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--mu)}
 .shotw.story{width:540px;min-height:960px;display:flex;flex-direction:column;justify-content:center}
 .aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.aw .cd{margin:0;padding:12px}
 @media(min-width:1000px){
@@ -535,24 +535,27 @@ function sanitizeColors(root){
   })}
 function capture(el,title){
   if(!el){toast("مفيش حاجة تتصور هنا");return}
-  $("#md").innerHTML='<div class="mh">صورة<button class="ib f" id="mx" aria-label="قفل">'+ic("close")+'</button></div><div class="pv" id="pv"><span class="mut">بيجهّز الصورة...</span></div><div class="sg" id="fm"><button class="on" data-f="n">عادي</button><button data-f="s">ستوري</button></div><div class="tg"><span>عنوان فوق الصورة</span><button class="sw on" id="tt" aria-label="عنوان"></button></div><div class="tg"><span>خلفية بيضاء</span><button class="sw" id="wb" aria-label="خلفية بيضاء"></button></div><div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px"><button class="btn b1" id="dl">تحميل الصورة</button><button class="btn b2" id="shr">مشاركة</button></div>';
+  $("#md").innerHTML='<div class="mh">صورة<button class="ib f" id="mx" aria-label="قفل">'+ic("close")+'</button></div><div class="pv" id="pv"><span class="mut">بيجهّز الصورة...</span></div><div class="sg" id="fm"><button class="on" data-f="n">عادي</button><button data-f="s">ستوري</button></div><div class="tg"><span>عنوان فوق الصورة</span><button class="sw on" id="tt" aria-label="عنوان"></button></div><label class="sr" id="ttw"><input id="tti" type="text" maxlength="120" dir="auto" autocomplete="off" enterkeyhint="done" aria-label="عنوان الصورة" placeholder="اكتب عنوانك، أو سيبه: '+esc(title)+'" style="font-size:16px"></label><div class="tg"><span>خلفية بيضاء</span><button class="sw" id="wb" aria-label="خلفية بيضاء"></button></div><div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px"><button class="btn b1" id="dl">تحميل الصورة</button><button class="btn b2" id="shr">مشاركة</button></div>';
   $("#modal").classList.add("show");
-  var url=null,st={f:"n",t:true,w:false},seq=0;
+  var url=null,st={f:"n",t:true,w:false,c:""},seq=0,tmr=0;
+  var ttl=function(){return st.c.trim()||title};
   var fail=function(msg){$("#pv").innerHTML='<span class="mut">'+esc(msg||"تعذّر إنشاء الصورة")+'<br><button class="btn b2" id="rtry" style="margin-top:10px">حاول تاني</button></span>';var r=$("#rtry");if(r)r.onclick=function(){run()}};
   var run=function(){
-    var my=++seq;url=null;$("#pv").innerHTML='<span class="mut">بيجهّز الصورة...</span>';
+    clearTimeout(tmr);var my=++seq,pv=$("#pv");url=null;pv.style.minHeight=pv.offsetHeight+"px";pv.innerHTML='<span class="mut">بيجهّز الصورة...</span>';
     ensureH2C().then(function(ok){
       if(!ok){fail("مكتبة الصور ماتحمّلتش - اتأكد من النت وحاول تاني");return}
       if(my!==seq)return;
       var w=document.createElement("div"),wide=(el.matches&&el.matches(".tw,.tm-br"))||!!el.querySelector("table.gt,table.tm-st,table.mini-t,.tw,.tm-br");
       w.className="shotw"+(st.f==="s"?" story":"")+(wide?" wide":"");
       if(st.w){w.setAttribute("data-theme","light");w.style.cssText+="background:#fff;color:#101626"}else w.setAttribute("data-theme",S.theme);
-      w.innerHTML=(st.t?"<h2>"+esc(title)+"</h2>":"")+el.outerHTML+'<div class="ft2"><span> Game Of Fantasy - الجولة '+S.gw+"</span><span>"+new Date().toLocaleString("ar-EG")+"</span></div>";
+      w.innerHTML=(st.t?'<h2 dir="auto">'+esc(ttl())+"</h2>":"")+el.outerHTML+'<div class="ft2"><span> Game Of Fantasy - الجولة '+S.gw+"</span><span>"+new Date().toLocaleString("ar-EG")+"</span></div>";
       $$(".cam,.ib,.scam,.tm-cam,[data-noshot]",w).forEach(function(x){x.remove()});
       $$("[hidden]",w).forEach(function(x){x.remove()});
       $$("script,iframe,video",w).forEach(function(x){x.remove()});
       $$("details",w).forEach(function(d){d.setAttribute("open","")});
       document.body.appendChild(w);
+      /* الجدول العريض: العنوان بيكبر معاه عشان يبان */
+      var h2=w.querySelector("h2");if(h2&&st.t&&wide)h2.style.fontSize=Math.round(Math.min(40,Math.max(18,w.scrollWidth/45)))+"px";
       var done=function(){w.remove()};
       prepImgs(w).then(function(){
         sanitizeColors(w);
@@ -565,12 +568,15 @@ function capture(el,title){
         url=c.toDataURL("image/png");$("#pv").innerHTML='<img alt="معاينة" src="'+url+'">'})
       .catch(function(err){try{console.error("capture failed",err)}catch(e){}if(my===seq)fail("تعذّر إنشاء الصورة"+(err&&err.message?" ("+String(err.message).slice(0,80)+")":""))})
       .then(done,done)})};
-  $("#mx").onclick=function(){seq++;$("#modal").classList.remove("show")};
+  $("#mx").onclick=function(){clearTimeout(tmr);seq++;$("#modal").classList.remove("show")};
   $("#fm").onclick=function(e){var b=e.target.closest("button");if(!b)return;st.f=b.getAttribute("data-f");$$("#fm button").forEach(function(x){x.classList.toggle("on",x===b)});run()};
-  $("#tt").onclick=function(e){st.t=!st.t;e.currentTarget.classList.toggle("on",st.t);run()};
+  $("#tt").onclick=function(e){st.t=!st.t;e.currentTarget.classList.toggle("on",st.t);$("#ttw").style.display=st.t?"":"none";run()};
+  /* العنوان اللي بتكتبه: الصورة بتتحدّث لما توقف كتابة أو تدوس Enter. فاضي = العنوان الأصلي */
+  $("#tti").oninput=function(e){st.c=e.target.value;seq++;url=null;clearTimeout(tmr);tmr=setTimeout(run,700)};
+  $("#tti").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();e.target.blur();run()}};
   $("#wb").onclick=function(e){st.w=!st.w;e.currentTarget.classList.toggle("on",st.w);run()};
-  $("#dl").onclick=function(){if(!url){toast("استنى الصورة تجهز");return}var a=document.createElement("a");a.href=url;a.download=("فانتازي-الجولة"+S.gw+"-"+title).replace(/[\\/:*?"<>|]/g,"")+".png";document.body.appendChild(a);a.click();a.remove()};
-  $("#shr").onclick=function(){if(!url){toast("استنى الصورة تجهز");return}fetch(url).then(function(r){return r.blob()}).then(function(b){var f=new File([b],"fantasy.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:title});toast("المشاركة المباشرة مش متاحة - حمّل الصورة")}).catch(function(){})};
+  $("#dl").onclick=function(){if(!url){toast("استنى الصورة تجهز");return}var a=document.createElement("a");a.href=url;a.download=("فانتازي-الجولة"+S.gw+"-"+(st.t?ttl():title).slice(0,60)).replace(/[\\/:*?"<>|]/g,"")+".png";document.body.appendChild(a);a.click();a.remove()};
+  $("#shr").onclick=function(){if(!url){toast("استنى الصورة تجهز");return}fetch(url).then(function(r){return r.blob()}).then(function(b){var f=new File([b],"fantasy.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:st.t?ttl():title});toast("المشاركة المباشرة مش متاحة - حمّل الصورة")}).catch(function(){})};
   run()}
 
 /* ===== الهيدر والقائمة والرسم ===== */
