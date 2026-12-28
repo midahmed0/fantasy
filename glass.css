@@ -31,6 +31,7 @@ html[data-skin=glass] .sg,html[data-skin=glass] .tm-subs{background:var(--gl);bo
 html[data-skin=glass] .sg button,html[data-skin=glass] .tm-sub{border-radius:99px;min-height:40px;color:var(--tx)}
 html[data-skin=glass] .sg button.on,html[data-skin=glass] .tm-sub.on{background:var(--ac);color:#fff;font-weight:600}
 html[data-skin=glass] .chips button,html[data-skin=glass] .fchip,html[data-skin=glass] .pchip,html[data-skin=glass] .cp-tab,html[data-skin=glass] .tm-tab,html[data-skin=glass] .fpg button{background:var(--gl);border:1px solid var(--gb);color:var(--tx);min-height:42px;border-radius:99px}
+html[data-skin=glass] .fchip{display:inline-flex;align-items:center;justify-content:center;min-height:0;height:36px;box-sizing:border-box;padding:0 14px;font-size:13px;line-height:1}
 html[data-skin=glass] .chips button.on,html[data-skin=glass] .fchip.on,html[data-skin=glass] .pchip.on,html[data-skin=glass] .cp-tab.on,html[data-skin=glass] .tm-tab.on,html[data-skin=glass] .fpg button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 html[data-skin=glass] button.chip{background:var(--gl);border:1px solid var(--gb);color:var(--tx);min-height:36px;padding-inline:14px}
 html[data-skin=glass] .chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
