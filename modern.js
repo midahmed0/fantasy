@@ -184,7 +184,7 @@
   var reg = (window.__backLayers = window.__backLayers || []);
   function closeTop() {
     var m;
-    var OV = ["#pmModal", "#tmModal", "#capAdm", "#vsAdm", "#trlModal"];
+    var OV = ["#pmModal", "#tmModal", "#vsAdm", "#trlModal"];
     for (var oi = 0; oi < OV.length; oi++) { if ((m = $(OV[oi]))) { m.remove(); return true; } }
     var md = $("#modal"); if (md && md.classList.contains("show")) { md.classList.remove("show"); return true; }
     if ($(".dd.open")) { ddClose(); return true; }

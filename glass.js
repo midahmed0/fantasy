@@ -2,7 +2,7 @@
    5 أزرار تحت: الرئيسية / الجولة / الكبتنة / المقارنة / المزيد، وتبويبات كل قسم فوق.
    كله عرض: الأرقام من دوال التطبيق نفسها، ومفيش هنا حساب جديد ولا طلب للسيرفر.
    القايمة الجانبية القديمة موجودة مخفية، و"المزيد" بيدوس على زرايرها، فأي زرار تضيفه أو تخفيه بالصلاحيات بيتظبط هنا لوحده.
-   شعارات التيمات: أول حرف بلون ثابت. لو عندك شعار حقيقي ضيفه في config.js:  CRESTS: { "اسم التيم": "crests/file.png" } */
+   شعارات التيمات: أول حرف بلون ثابت. الشعار الحقيقي بيترفع من صفحة "شعارات التيمات" (crests.js)، أو من config.js:  CRESTS: { "اسم التيم": "crests/file.png" } */
 (function () {
   "use strict";
   var F = window.__fc; if (!F) return;
@@ -20,13 +20,15 @@
   var PAL = [["#C8102E", "#7A0A1C"], ["#1D6FE0", "#0E3F87"], ["#B87900", "#7A5000"], ["#7B3FE4", "#47208C"], ["#0B8A5F", "#075E41"], ["#5B6472", "#333A45"], ["#C2417C", "#7F1F4C"], ["#0E7F99", "#075063"], ["#B4530F", "#733207"], ["#4A5BD0", "#2A3685"], ["#6B7A12", "#444E08"], ["#8A4B2F", "#58301D"]];
   var CI = { d: null, m: {} };
   function crest(team, s) {
-    s = s || 30; var u = ((F.CFG && F.CFG.CRESTS) || {})[team];
+    s = s || 30; var u = (window.__crests && window.__crests.get(team)) || ((F.CFG && F.CFG.CRESTS) || {})[team];
     if (u) return '<img class="crs" src="' + esc(u) + '" alt="" width="' + s + '" height="' + Math.round(s * 1.12) + '">';
     if (CI.d !== S.D) { CI.d = S.D; CI.m = {}; var L = {}; ((S.D && S.D.members) || []).forEach(function (m) { L[m.team] = 1; }); Object.keys(L).sort().forEach(function (t, i) { CI.m[t] = i; }); }
     var i = CI.m[team]; if (i == null) { i = 0; for (var k = 0; k < String(team).length; k++) i = (i * 31 + String(team).charCodeAt(k)) >>> 0; }
     var c = PAL[i % PAL.length], nm = String(team).trim(), l = nm.replace(/^ال(?=\S{2})/, "").charAt(0) || "؟", P = "M25 2l21 6v20c0 13-9 21-21 26C13 49 4 41 4 28V8z";
     return '<svg class="crs" width="' + s + '" height="' + Math.round(s * 1.12) + '" viewBox="0 0 50 56" aria-hidden="true"><path d="' + P + '" fill="' + c[0] + '"/><path d="M25 2l21 6v20c0 13-9 21-21 26z" fill="' + c[1] + '"/><path d="' + P + '" fill="none" stroke="#fff" stroke-width="2.5"/><text x="25" y="35" text-anchor="middle" font-size="22" font-weight="700" font-family="Rubik,sans-serif" fill="#fff">' + esc(l) + "</text></svg>";
   }
+
+  F.crest = crest;
 
   /* ---------- الأقسام ---------- */
   var HUBS = [

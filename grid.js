@@ -4,8 +4,8 @@ var F=window.__fc,R=F.R,esc=F.esc,toast=F.toast;
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var G={};try{G=JSON.parse(LS.get("fc_grid2")||"{}")}catch(e){}
 var LAST={};
-function st(k){var s=G[k]||(G[k]={sort:null,pin:undefined,cv:{},hid:{},unc:{},rg:[],idx:true,sticky:true,notot:false,limit:"all"});return s}
-function persist(){var o={};Object.keys(G).forEach(function(k){var s=G[k];o[k]={sort:s.sort,pin:s.pin,cv:s.cv,rg:s.rg,idx:s.idx,sticky:s.sticky,notot:s.notot,limit:s.limit,hid:{},unc:{}}});LS.set("fc_grid2",JSON.stringify(o))}
+function st(k){var s=G[k]||(G[k]={sort:null,pin:undefined,cv:{},hid:{},unc:{},rg:[],idx:true,sticky:true,notot:false,nochk:false,limit:"all"});return s}
+function persist(){var o={};Object.keys(G).forEach(function(k){var s=G[k];o[k]={sort:s.sort,pin:s.pin,cv:s.cv,rg:s.rg,idx:s.idx,sticky:s.sticky,notot:s.notot,nochk:s.nochk,limit:s.limit,hid:{},unc:{}}});LS.set("fc_grid2",JSON.stringify(o))}
 var fmt=function(v){return typeof v==="number"?(Math.round(v*10)/10).toLocaleString("en-US"):v==null?"":v};
 var COLP='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>';
 function colOn(s,c){var v=s.cv[c.k];return v==null?c.def!==false:v}
@@ -25,7 +25,7 @@ function render(o){
   var shown=list,rg=s.rg.map(function(x){return{f:parseInt(x.f),t:parseInt(x.t)}}).filter(function(x){return x.f>0&&x.t>=x.f});
   if(rg.length){var ix={};rg.forEach(function(x){for(var i=x.f;i<=x.t;i++)ix[i]=1});shown=Object.keys(ix).map(Number).sort(function(a,b){return a-b}).map(function(i){return list[i-1]}).filter(Boolean)}
   else if(s.limit!=="all")shown=list.slice(0,Number(s.limit));
-  var rc=o.rc!==false&&!plain,idx=o.idx!==false&&!plain&&s.idx;
+  var rc=o.rc!==false&&!plain&&!s.nochk,idx=o.idx!==false&&!plain&&s.idx;
   LAST[k]={o:o,vis:vis,shown:shown,list:list};
   var h='<thead><tr>';
   if(rc)h+='<th class="rc"><input type="checkbox" data-grca="'+k+'" aria-label="تحديد الكل"'+(shown.some(function(r){return unc[o.rowKey(r)]})?"":" checked")+"></th>";
@@ -49,7 +49,7 @@ function render(o){
     tools='<div class="tt"><div class="tt1"><b>'+esc(o.title)+'</b><span class="mut">'+(shown.length===list.length?list.length+" صف":"عرض "+shown.length+" من "+list.length)+"</span>"+(hiddenN?'<button class="lk" data-gt="'+k+':showhid">'+hiddenN+" مخفي - إظهارهم</button>":"")+'<button class="chip ttg" data-ttg>أدوات الجدول</button></div>'+
      '<div class="tt2"><select data-gl="'+k+'" aria-label="عدد الصفوف">'+[["all","كل الصفوف"],["5","أول 5"],["10","أول 10"],["20","أول 20"],["30","أول 30"],["50","أول 50"]].map(function(x){return'<option value="'+x[0]+'"'+(s.limit===x[0]?" selected":"")+">"+x[1]+"</option>"}).join("")+"</select>"+
      s.rg.map(function(x,i){return'<span class="rgb"><input type="number" min="1" placeholder="من" data-gr="'+k+":"+i+':f" value="'+esc(x.f)+'"> – <input type="number" min="1" placeholder="إلى" data-gr="'+k+":"+i+':t" value="'+esc(x.t)+'"><button data-gt="'+k+":rgx"+i+'" aria-label="شيل النطاق">✕</button></span>'}).join("")+
-     '<button class="chip" data-gt="'+k+':rgadd">+ نطاق</button><button class="chip'+(s.idx?" on":"")+'" data-gt="'+k+':idx">#</button><button class="chip'+(s.sticky?" on":"")+'" data-gt="'+k+':sticky">تثبيت الهيدر</button><button class="chip'+(s.notot?" on":"")+'" data-gt="'+k+':notot">بدون إجمالي</button><button class="chip" data-gt="'+k+':hideunc">إخفاء غير المحدد</button><button class="chip" data-gt="'+k+':cols">الأعمدة</button><button class="chip" data-gt="'+k+':csv">CSV</button><button class="chip" data-gt="'+k+':copy">نسخ</button><button class="chip" data-gt="'+k+':shot">📸 صورة الجدول</button>'+(o.extra||"")+"</div></div>"}
+     '<button class="chip" data-gt="'+k+':rgadd">+ نطاق</button><button class="chip'+(s.idx?" on":"")+'" data-gt="'+k+':idx">#</button><button class="chip'+(s.sticky?" on":"")+'" data-gt="'+k+':sticky">تثبيت الهيدر</button><button class="chip'+(s.notot?" on":"")+'" data-gt="'+k+':notot">بدون إجمالي</button>'+(rc?'<button class="chip" data-gt="'+k+':hideunc">إخفاء غير المحدد</button>':"")+(o.rc!==false?'<button class="chip'+(s.nochk?"":" on")+'" data-gt="'+k+':chk" aria-pressed="'+!s.nochk+'">عمود التشيك</button>':"")+'<button class="chip" data-gt="'+k+':cols">الأعمدة</button><button class="chip" data-gt="'+k+':csv">CSV</button><button class="chip" data-gt="'+k+':copy">نسخ</button><button class="chip" data-gt="'+k+':shot">📸 صورة الجدول</button>'+(o.extra||"")+"</div></div>"}
   return tools+'<div class="tw'+(o.hdr?" "+o.hdr:"")+(s.sticky?" stk2":"")+'" data-k="'+k+'" data-t="'+esc(o.title)+'"><table class="gt'+(plain?" plain":"")+'">'+h+"</table></div>"}
 
 function rerender(k){var L0=LAST[k];if(L0&&L0.o.sheetFn){var stk=F.S.stack,en=null;stk.forEach(function(x){if(x.kind===L0.o.sheetKind)en=x});if(en){en.html=L0.o.sheetFn();if(stk[stk.length-1]===en){var sh=document.querySelector("#sheet"),sc=sh.scrollTop;F.paintSheet();sh.scrollTop=sc}return}}var q='.tw[data-k="'+k+'"]',tw=document.querySelector(q),sl=tw?tw.scrollLeft:0,stp=tw?tw.scrollTop:0,y=window.scrollY;F.render();var t2=document.querySelector(q);if(t2){t2.scrollLeft=sl;t2.scrollTop=stp}window.scrollTo(0,y)}
@@ -63,7 +63,7 @@ R.click=(function(prev){return function(e){
   if((m=t.closest("[data-grca]"))){var k3=m.getAttribute("data-grca"),L=LAST[k3];if(L){var u=st(k3).unc;L.shown.forEach(function(r){if(m.checked)delete u[L.o.rowKey(r)];else u[L.o.rowKey(r)]=1})}rerender(k3);return true}
   if((m=t.closest("[data-grc]"))){var z=m.getAttribute("data-grc"),i=z.indexOf(":"),k4=z.slice(0,i),rk=z.slice(i+1),u2=st(k4).unc;if(m.checked)delete u2[rk];else u2[rk]=1;rerender(k4);return true}
   if((m=t.closest("[data-gt]"))){var w=m.getAttribute("data-gt").split(":"),k5=w[0],a=w[1],s5=st(k5),L5=LAST[k5];
-    if(a==="idx")s5.idx=!s5.idx;else if(a==="sticky")s5.sticky=!s5.sticky;else if(a==="notot")s5.notot=!s5.notot;
+    if(a==="idx")s5.idx=!s5.idx;else if(a==="sticky")s5.sticky=!s5.sticky;else if(a==="notot")s5.notot=!s5.notot;else if(a==="chk"){s5.nochk=!s5.nochk;if(s5.nochk)s5.unc={}}
     else if(a==="rgadd")s5.rg.push({f:"",t:""});else if(a.indexOf("rgx")===0)s5.rg.splice(Number(a.slice(3)),1);
     else if(a==="showhid")s5.hid={};
     else if(a==="hideunc"){if(!Object.keys(s5.unc).length){toast("شيل علامة الصفوف اللي عايز تخفيها الأول");return true}Object.keys(s5.unc).forEach(function(x){s5.hid[x]=1});s5.unc={}}
