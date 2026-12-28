@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B0F19">
+<meta name="theme-color" content="#F2F5FA">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="logo.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Game Of Fantasy</title>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--r:16px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--ng:#FF8A6B}
 [data-theme=dark]{color-scheme:dark;--bg:#0B0F19;--s1:#121826;--s2:#182033;--s3:#1B2438;--ln:#232C42;--tx:#EAEEF7;--mu:#98A2B8;--ng:#FF8A6B;--dr:#0E1320;--scrim:rgba(4,6,12,.7);--pitch:#0F2A22;--pl:#1F4A3A;--ok:#13241A;--okl:#26452F;--okt:#86C99A;--sh:none}
@@ -242,6 +242,9 @@ table.gt{border-collapse:separate;border-spacing:0;width:max-content;min-width:1
 @media(prefers-reduced-motion:reduce){#splash *,#splash *:after{animation:none!important}#splash .sp-logo{opacity:1}#splash .sp-ring{display:none}}
 .fc-brand{display:flex;align-items:center;gap:12px;padding:6px 10px 14px}.fc-brand img{width:46px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(255,150,40,.3))}.fc-brand b{display:block;font-size:15px;font-weight:600}.fc-brand small{color:var(--mu);font-size:12px}
 </style>
+<link rel="stylesheet" href="glass.css">
+<script>/* الشكل والإضاءة بيتحددوا قبل أول رسمة، عشان شاشة الدخول تطلع بنفس الشكل. "زجاج ملوّن" بيتفعّل مرة واحدة عند كل الناس */
+(function(){try{var L=localStorage,d=document.documentElement;if(!L.getItem("fc_glass1")){L.setItem("fc_glass1","1");L.setItem("fc_skin","glass")}var k=L.getItem("fc_skin")||"glass",s=null;try{s=JSON.parse(L.getItem("fc_app_v1")||"null")}catch(e){}if(k!=="classic")d.setAttribute("data-skin",k);d.setAttribute("data-theme",s&&s.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"))}catch(e){}})()</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-w"><i class="sp-ring"></i><i class="sp-ring b"></i><img class="sp-logo" src="logo.png" alt=""></div><div class="sp-t">Game Of Fantasy</div><div class="sp-bar"><i></i></div></div>
@@ -273,7 +276,7 @@ try{var _h=location.hash.match(/#s=([A-Za-z0-9_-]+)/);if(_h){var _j=JSON.parse(d
 if(!_s||!_s.theme)S.theme=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";
 function save(){try{localStorage.setItem(SK,JSON.stringify({tab:S.tab,theme:S.theme,acc:S.acc,gw:S.gw,F:S.F,sort:S.sort}))}catch(e){}}
 function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;$("#toasts").appendChild(d);setTimeout(function(){d.remove()},3200)}
-function look(){var h=document.documentElement;h.setAttribute("data-theme",S.theme);var a=ACC[S.acc]||ACC.lime;h.style.setProperty("--ac",a[0]);h.style.setProperty("--act",S.theme==="dark"?a[0]:a[1]);var m=$('meta[name="theme-color"]');if(m)m.setAttribute("content",S.theme==="dark"?"#0B0F19":"#F3F5FA")}
+function look(){var h=document.documentElement;h.setAttribute("data-theme",S.theme);var a=ACC[S.acc]||ACC.lime;h.style.setProperty("--ac",a[0]);h.style.setProperty("--act",S.theme==="dark"?a[0]:a[1]);var m=$('meta[name="theme-color"]');if(m)m.setAttribute("content",h.getAttribute("data-skin")==="glass"?(S.theme==="dark"?"#0C1826":"#F2F5FA"):S.theme==="dark"?"#0B0F19":"#F3F5FA")}
 
 /* ===== البيانات ===== */
 var R={hooks:{afterLoad:[],afterLive:[],beforeLive:[]},views:{},tabs:[],main:[],filters:[]};S.WI={};
@@ -664,7 +667,7 @@ setInterval(function(){if(!document.hidden)refreshLive(false)},60000);
   api({api:"cur"}).then(function(r){S.cur=r.gw}).catch(function(){})})();
 function tabOk(p){if(String(p).indexOf("tmcmp:")===0)return R.main.some(function(x){return x.id===p});return true}
 function backTab(){var p;while(S.nav&&S.nav.length){p=S.nav.pop();if(p!=null&&p!==S.tab&&tabOk(p)){setTab(p,true);return true}}return false}
-window.__fc={backTab:backTab,R:R,S:S,P:P,pPts:pPts,pStat:pStat,isPlayed:isPlayed,esc:esc,num:num,r1:r1,sgn:sgn,act:act,av:av,ini:ini,card:card,cam:cam,toast:toast,api:api,ic:ic,push:push,pop:pop,paintSheet:paintSheet,setTab:setTab,capture:capture,save:save,look:look,derive:derive,render:render,WM:WM,teamAgg:teamAgg,ownership:ownership,trGain:trGain,CFG:CFG,load:load,refreshLive:refreshLive,openMember:openMember,openPlayer:openPlayer,openTeam:openTeam,openFilters:openFilters,openSearch:openSearch,drillHtml:drillHtml,vOverview:vOverview,vMembers:vMembers,vTeams:vTeams,vPlayers:vPlayers,vTransfers:vTransfers,chipOf:chipOf,initP:initP,$:$,$$:$$};
+window.__fc={backTab:backTab,R:R,S:S,P:P,pPts:pPts,pStat:pStat,isPlayed:isPlayed,esc:esc,num:num,r1:r1,sgn:sgn,act:act,av:av,ini:ini,card:card,cam:cam,toast:toast,api:api,ic:ic,push:push,pop:pop,paintSheet:paintSheet,setTab:setTab,capture:capture,save:save,look:look,derive:derive,render:render,WM:WM,teamAgg:teamAgg,ownership:ownership,trGain:trGain,CFG:CFG,load:load,refreshLive:refreshLive,openMember:openMember,openPlayer:openPlayer,openTeam:openTeam,openFilters:openFilters,openSearch:openSearch,drillHtml:drillHtml,vOverview:vOverview,vMembers:vMembers,vTeams:vTeams,vPlayers:vPlayers,vTransfers:vTransfers,chipOf:chipOf,initP:initP,rowsPitch:rowsPitch,$:$,$$:$$};
 })();
 </script>
 <script src="grid.js"></script>
@@ -680,6 +683,6 @@ window.__fc={backTab:backTab,R:R,S:S,P:P,pPts:pPts,pStat:pStat,isPlayed:isPlayed
 <script src="tournaments.js"></script>
 <script src="trials.js"></script>
 <script src="ui.js"></script>
-<script src="fresh.js"></script>
+<script src="glass.js"></script>
 </body>
 </html>

@@ -81,7 +81,7 @@
       ".tm-info{margin-top:8px;border:1px dashed var(--ln);border-radius:12px;background:var(--s2);overflow:hidden}.tm-info>summary{list-style:none;cursor:pointer;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--mu);display:flex;align-items:center;justify-content:space-between}.tm-info>summary::-webkit-details-marker{display:none}.tm-info>summary:after{content:'▾';transition:transform .2s}.tm-info[open]>summary:after{transform:rotate(180deg)}.tm-info>div{padding:0 12px 10px}.tm-info .tm-note{margin-top:6px}",
       ".tm-tabs{scroll-snap-type:x proximity;position:sticky;top:calc(60px + var(--safe-t,0px));z-index:4;background:linear-gradient(to bottom,var(--bg) 78%,transparent);margin:0 -2px;padding-inline:2px}.tm-tab{scroll-snap-align:center;transition:background-color .2s,border-color .2s,transform .15s}.tm-tab:active{transform:scale(.95)}",
       ".tm-sec2{margin:16px 2px 8px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mu)}.tm-sec2:after{content:'';flex:1;height:1px;background:var(--ln)}",
-      "@keyframes tmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.tm-in{animation:tmIn .26s ease both}",
+      "@keyframes tmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.tm-an{animation:tmIn .26s ease both}",
       "@media (prefers-reduced-motion:reduce){.tm-in{animation:none}.tm-tab,.tm-it{transition:none}}"
     ].join("\n");
     document.head.appendChild(st);
@@ -280,7 +280,7 @@
       res.stages.map(function (s) { return '<button class="tm-tab' + (tab === s.id ? " on" : "") + (s.complete ? " done" : "") + '" data-tm="tab" data-a="' + esc(s.id) + '">' + esc(s.name) + "</button>"; }).join("") +
       (c.mode === "both" ? '<button class="tm-tab' + (tab === "ind" ? " on" : "") + '" data-tm="tab" data-a="ind">ترتيب الأفراد</button>' : "") + "</div>";
     var body = tab === "ov" ? overviewHtml(it, res) : tab === "ind" ? indivHtml(it, res) : stageHtml(it, res, res.byId[tab]);
-    var inCls = ANIM ? " tm-in" : ""; ANIM = false;
+    var inCls = ANIM ? " tm-an" : ""; ANIM = false;
     return head + note + champ + tabs + '<div class="tm-body' + inCls + '">' + body + "</div>";
   }
 

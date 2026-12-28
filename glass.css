@@ -1,0 +1,262 @@
+/* glass.css - الشكل "زجاج ملوّن" (فاتح وغامق). كل القواعد شغالة بس لما الشكل ده يكون مختار، ماعدا آخر قسم */
+/* ---------- الألوان ---------- */
+html[data-skin=glass]{--ac:#0B7A75!important;--on:#fff;--or:#E8703A;--r:28px;--sh:none;--rad:28px}
+html[data-skin=glass][data-theme=light]{--bg:#F2F5FA;--s1:#FAFCFE;--s2:#EEF3F8;--s3:#DDE7EE;--ln:#D5DFE8;--tx:#12263A;--mu:#46596B;--act:#0A6B67!important;--ng:#A8430F;--dr:#F7FAFD;--scrim:rgba(18,38,58,.45);--gl:rgba(255,255,255,.62);--gb:rgba(255,255,255,.95);--hl:rgba(18,38,58,.1);--solid:rgba(255,255,255,.93);--trk:#fff;--b1:#8FE3D4;--b2:#FFC2A6;--b3:#A9C8FF;--pc:rgba(120,214,190,.55);--ring:#0B7A75;--pitch:#BDE8DC;--pl:#fff;--gor:#E8703A}
+html[data-skin=glass][data-theme=dark]{--bg:#0C1826;--s1:#17283A;--s2:#1E3247;--s3:#2B435A;--ln:#2E455B;--tx:#F2F7FA;--mu:#B7C6D3;--act:#5FDCCB!important;--ng:#FF9F75;--dr:#132334;--scrim:rgba(4,10,18,.68);--gl:rgba(255,255,255,.09);--gb:rgba(255,255,255,.17);--hl:rgba(255,255,255,.13);--solid:rgba(27,43,60,.95);--trk:rgba(255,255,255,.16);--b1:#0F6E68;--b2:#6E3520;--b3:#234A8C;--pc:rgba(20,120,110,.42);--ring:#4FD1C0;--pitch:#14504F;--pl:rgba(255,255,255,.4);--gor:#F08A58}
+html[data-skin=glass]{background:var(--bg)}
+html[data-skin=glass] body{background:transparent;font-family:'Rubik',system-ui,sans-serif}
+html[data-skin=glass] body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(360px 320px at 92% 4%,var(--b1),transparent 72%),radial-gradient(380px 360px at 0% 32%,var(--b2),transparent 72%),radial-gradient(440px 400px at 100% 84%,var(--b3),transparent 72%),var(--bg);animation:none;width:auto;height:auto;border-radius:0}
+html[data-skin=glass] .sheet{background:radial-gradient(360px 320px at 92% 0,var(--b1),transparent 72%),radial-gradient(380px 360px at 0% 40%,var(--b2),transparent 72%),radial-gradient(440px 400px at 100% 90%,var(--b3),transparent 72%),var(--bg);inset-inline-start:0}
+html[data-skin=glass] .shotw{background:linear-gradient(200deg,var(--b1),var(--bg) 34%,var(--bg) 68%,var(--b3))}
+/* ---------- الهيكل: القايمة الجانبية اتشالت ---------- */
+html[data-skin=glass] body>.bar,html[data-skin=glass] body>.ctx,html[data-skin=glass] #drawer,html[data-skin=glass] #scrim{display:none!important}
+html[data-skin=glass] body>main{margin-inline:auto!important}
+html[data-skin=glass] main{padding:0 16px calc(108px + var(--safe-b))}
+html[data-skin=glass] .sheet main{padding-bottom:calc(28px + var(--safe-b))}
+html[data-skin=glass] .sheet .bar{background:transparent;border:0;padding-inline:14px;gap:8px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-skin=glass] .sheet .bar h1{font-size:21px;font-weight:600}
+html[data-skin=glass] .sheet .bar .ib,html[data-skin=glass] .ib.f{background:var(--gl);border:1px solid var(--gb);border-radius:50%}
+/* ---------- الكروت الزجاج ---------- */
+html[data-skin=glass] .cd,html[data-skin=glass] .hs div,html[data-skin=glass] .ls-t,html[data-skin=glass] .sk-t,html[data-skin=glass] .pf-c,html[data-skin=glass] .pf-row,html[data-skin=glass] .plz{background:var(--gl);border:1px solid var(--gb);border-radius:28px;box-shadow:none}
+html[data-skin=glass] .g2 .cd,html[data-skin=glass] .aw .cd,html[data-skin=glass] .hs div,html[data-skin=glass] .ls-t{border-radius:24px}
+html[data-skin=glass] .tile{background:var(--gl);border-radius:22px}
+html[data-skin=glass] .sec{font-size:17px;font-weight:600;color:var(--tx);margin:22px 6px 10px}
+html[data-skin=glass] .scam,html[data-skin=glass] .cam{border-radius:50%;background:var(--gl);border:1px solid var(--gb);color:var(--tx)}
+html[data-skin=glass] .row,html[data-skin=glass] .li{border-top-color:var(--hl)}
+html[data-skin=glass] .btn,html[data-skin=glass] .pk,html[data-skin=glass] .sr,html[data-skin=glass] .tm-in:not(textarea),html[data-skin=glass] .sd-in,html[data-skin=glass] .dd-b,html[data-skin=glass] .gt-go,html[data-skin=glass] select.sr{border-radius:99px}
+html[data-skin=glass] textarea.tm-in{border-radius:22px}
+html[data-skin=glass] .b2{background:var(--gl);border:1px solid var(--gb)}
+html[data-skin=glass] .pk,html[data-skin=glass] .sr,html[data-skin=glass] .tm-in,html[data-skin=glass] .sd-in,html[data-skin=glass] .dd-b,html[data-skin=glass] .cp-in{background:var(--solid);border-color:var(--ln)}
+html[data-skin=glass] .sg,html[data-skin=glass] .tm-subs{background:var(--gl);border:1px solid var(--gb);border-radius:99px;padding:4px}
+html[data-skin=glass] .sg button,html[data-skin=glass] .tm-sub{border-radius:99px;min-height:40px;color:var(--tx)}
+html[data-skin=glass] .sg button.on,html[data-skin=glass] .tm-sub.on{background:var(--ac);color:#fff;font-weight:600}
+html[data-skin=glass] .chips button,html[data-skin=glass] .fchip,html[data-skin=glass] .pchip,html[data-skin=glass] .cp-tab,html[data-skin=glass] .tm-tab,html[data-skin=glass] .fpg button{background:var(--gl);border:1px solid var(--gb);color:var(--tx);min-height:42px;border-radius:99px}
+html[data-skin=glass] .chips button.on,html[data-skin=glass] .fchip.on,html[data-skin=glass] .pchip.on,html[data-skin=glass] .cp-tab.on,html[data-skin=glass] .tm-tab.on,html[data-skin=glass] .fpg button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+html[data-skin=glass] button.chip{background:var(--gl);border:1px solid var(--gb);color:var(--tx);min-height:36px;padding-inline:14px}
+html[data-skin=glass] .chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+html[data-skin=glass] .bb,html[data-skin=glass] .pb,html[data-skin=glass] .stk{background:var(--trk)}
+html[data-skin=glass] .bb{height:12px}
+html[data-skin=glass] .bb i.l{border-radius:99px}
+html[data-skin=glass] .rk{background:none;width:26px;height:26px;color:var(--mu);font-size:15px}
+html[data-skin=glass] .f1 .rk{background:none;color:var(--act)}
+html[data-skin=glass] .av{background:var(--solid)}
+html[data-skin=glass] .names .nm2,html[data-skin=glass] .tag{background:var(--gl)}
+html[data-skin=glass] input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+html[data-skin=glass] input[type=checkbox]:not(:checked){border-color:var(--mu);background-color:var(--solid)}
+html[data-skin=glass] .sw{background:var(--s3)}
+html[data-skin=glass] .sw:after,html[data-skin=glass] .sw.on:after{background:#fff}
+html[data-skin=glass] .sw.on{background:var(--ac)}
+html[data-skin=glass] .md{border-radius:32px}
+html[data-skin=glass] .toast{border-radius:99px}
+/* تيمك */
+html[data-skin=glass] .cd.mine-t,html[data-skin=glass] .li.mine-t,html[data-skin=glass] .act.mine-t{background:color-mix(in srgb,var(--ac) 16%,var(--gl))!important;box-shadow:none}
+html[data-skin=glass] .row.mine-t{background:var(--ac)!important;color:#fff;border-radius:20px;border-top-color:transparent;margin-inline:-8px;padding-inline:8px;--mu:#D7F0EC}
+html[data-skin=glass] .row.mine-t .rk{color:#fff}
+html[data-skin=glass] h2.mine-t,html[data-skin=glass] .gl-t.mine-t,html[data-skin=glass] .p.mine-t{background:none!important}
+html[data-skin=glass] .p.mine-t{background:rgba(255,255,255,.45)!important;border-radius:18px;padding:6px 2px;margin-top:-6px}
+html[data-skin=glass][data-theme=dark] .p.mine-t{background:rgba(255,255,255,.14)!important}
+html[data-skin=glass] .cd.mine-me:before{display:none}
+/* ---------- الجداول ---------- */
+html[data-skin=glass] .tw{background:var(--gl);border:1px solid var(--gb);border-radius:24px}
+html[data-skin=glass] .gt td{background:transparent;border-bottom-color:var(--hl);padding:10px 8px}
+html[data-skin=glass] .gt td.pin{background:var(--s1)}
+html[data-skin=glass] .gt th{background:var(--s2);white-space:normal;line-height:1.35;padding:10px 7px;border-bottom-color:var(--hl)}
+html[data-skin=glass] .gt tr.tot td{background:var(--s2)}
+html[data-skin=glass] .tw.cmp .gt th{background:var(--ac);color:#fff}
+html[data-skin=glass] .tw.cmp .gt th .arr{color:#fff}
+html[data-skin=glass] .mini-t th,html[data-skin=glass] .mini-t td,html[data-skin=glass] .tm-st th{border-bottom-color:var(--hl)}
+html[data-skin=glass] .gt .rk{margin-inline:auto}
+html[data-skin=glass] .ttg{display:inline-block!important;margin-inline-start:auto}
+html[data-skin=glass] .tt1{width:100%;align-items:center}
+html[data-skin=glass] .tt2{display:none}
+html[data-skin=glass].ttopen .tt2{display:flex}
+/* ---------- الملعب ---------- */
+html[data-skin=glass] .pitch{background:var(--pc);border:1px solid var(--gb);border-radius:32px;padding:22px 4px 18px;gap:18px;overflow:hidden}
+html[data-skin=glass] .pitch:before{inset:auto;top:0;left:50%;width:50%;height:62px;margin-left:-25%;border:2px solid var(--pl);border-top:0;border-radius:0}
+html[data-skin=glass] .pitch:after{content:'';position:absolute;bottom:-54px;left:50%;width:108px;height:108px;margin-left:-54px;border:2px solid var(--pl);border-radius:50%;pointer-events:none}
+html[data-skin=glass] .p{color:var(--tx);z-index:1}
+html[data-skin=glass] .p .av{--s:50px;background:#fff;color:#12263A}
+html[data-skin=glass] .p em,html[data-skin=glass] .bn .p em{color:#fff;background:var(--ac);border-radius:99px;min-width:32px;width:fit-content;margin:3px auto 0;padding:1px 9px;font-size:13px}
+html[data-skin=glass] .bn .p em{background:var(--s3);color:var(--tx)}
+html[data-skin=glass] .bn{background:var(--gl);border:1px solid var(--gb);border-radius:28px}
+html[data-skin=glass] .bg{background:var(--gor);color:#12263A;border-color:#fff}
+html[data-skin=glass] .bg.v{background:#fff}
+html[data-skin=glass] .pl{background:var(--gl);border-color:var(--gb)}
+/* ---------- فوق ---------- */
+#ghd,#gdk{display:none}
+html[data-skin=glass] #ghd{display:block;position:sticky;top:-60px;z-index:20;padding-top:var(--safe-t);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html[data-skin=glass] .gh{max-width:980px;margin:0 auto;padding:0 16px}
+html[data-skin=glass] .gh1{display:flex;align-items:center;gap:8px;height:60px;padding-top:8px}
+html[data-skin=glass] .gh1 h1{flex:1;min-width:0;margin:0;font-size:25px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-skin=glass] .gh button{border:0;font:inherit;color:inherit;background:none;padding:0}
+html[data-skin=glass] .gh .c{width:44px;height:44px;flex:none;border-radius:50%;background:var(--gl);border:1px solid var(--gb);display:grid;place-items:center;position:relative}
+html[data-skin=glass] .gh .c b{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;border-radius:99px;background:var(--ac);color:#fff;font-size:11px;display:grid;place-items:center}
+html[data-skin=glass] .gh2{display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px}
+html[data-skin=glass] .gh2 .g{display:flex;align-items:center;height:42px;border-radius:99px;background:var(--gl);border:1px solid var(--gb)}
+html[data-skin=glass] .gh2 .g .a{width:40px;height:42px;display:grid;place-items:center}
+html[data-skin=glass] .gh2 .g .t{height:42px;font-weight:600;font-size:15px}
+html[data-skin=glass] .gh2 .l{height:42px;padding:0 16px;border-radius:99px;background:var(--gl);border:1px solid var(--gb);display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
+html[data-skin=glass] .gh2 .l i{width:9px;height:9px;border-radius:50%;background:#E5484D}
+html[data-skin=glass] .gh2 .l.off i{background:var(--mu)}
+html[data-skin=glass] .gh3{padding-block:4px 8px}
+html[data-skin=glass] .gh3 nav{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--gl);border:1px solid var(--gb);overflow-x:auto;scrollbar-width:none}
+html[data-skin=glass] .gh3 nav::-webkit-scrollbar{display:none}
+html[data-skin=glass] .gh3 nav>span{flex:1 0 auto;display:flex;align-items:center}
+html[data-skin=glass] .gh3 nav button{flex:1;height:42px;padding:0 15px;border-radius:99px;font-size:14.5px;font-weight:500;white-space:nowrap}
+html[data-skin=glass] .gh3 nav button.on{background:var(--ac);color:#fff;font-weight:600}
+html[data-skin=glass] .tm-tabs{top:calc(112px + var(--safe-t));background:none;margin:0}
+/* ---------- تحت ---------- */
+html[data-skin=glass] #gdk{display:grid;position:fixed;z-index:35;left:16px;right:16px;bottom:calc(14px + var(--safe-b));max-width:520px;margin-inline:auto;height:68px;padding:0 8px;border-radius:34px;background:var(--solid);border:1px solid var(--gb);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-skin=glass] #gdk button{border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:500;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+html[data-skin=glass] #gdk button[hidden]{display:none}
+html[data-skin=glass] #gdk button.on{color:var(--act);font-weight:600}
+html[data-skin=glass] #toasts{bottom:calc(96px + var(--safe-b))}
+html[data-skin=glass] .tm-bar{bottom:calc(88px + var(--safe-b));background:none}
+html[data-skin=glass] .tm-bar .b2{background:var(--solid)}
+html[data-skin=glass] #trPill{bottom:calc(90px + var(--safe-b))!important}
+html[data-skin=glass] .embed{height:calc(100vh - 250px - var(--safe-t));border-radius:28px}
+.kiosk #ghd,.kiosk #gdk,.kiosk .fpg{display:none!important}
+.kiosk .fsx{display:revert!important}
+/* ---------- قسم قسم ---------- */
+.fsx{display:none!important}
+html[data-skin=glass] .fpg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}
+html[data-skin=glass] .fpg::-webkit-scrollbar{display:none}
+html[data-skin=glass] .fpg button{flex:none;padding:0 16px;font:inherit;font-size:14px;font-weight:500}
+/* ---------- الشعارات ---------- */
+.crs{flex:none;display:block}
+img.crs{object-fit:contain}
+/* ---------- الرئيسية ---------- */
+html[data-skin=glass] .hr1{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;align-items:center;padding:20px;border-radius:32px;margin-top:6px;cursor:pointer}
+html[data-skin=glass] .hr1.mine-t{background:var(--gl)!important}
+html[data-skin=glass] .hrr{position:relative;width:168px;height:168px}
+html[data-skin=glass] .hrr svg{display:block}
+html[data-skin=glass] .hrr div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5px}
+html[data-skin=glass] .hrr b{font-size:46px;font-weight:600;line-height:1.1}
+html[data-skin=glass] .hrt{display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.55;min-width:0}
+html[data-skin=glass] .hrt b{font-size:21px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+html[data-skin=glass] .h3t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+html[data-skin=glass] .h3t button{min-height:98px;border-radius:24px;background:var(--gl);border:1px solid var(--gb);color:var(--tx);font:inherit;font-size:13.5px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+html[data-skin=glass] .h3t button.p1,html[data-skin=glass] .h3t button.p1.mine-t{background:var(--ac)!important;color:#fff;border-color:transparent}
+html[data-skin=glass] .h3t b{font-size:27px;font-weight:600;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-skin=glass] .h3t b.sm{font-size:19px;line-height:1.9}
+html[data-skin=glass] .gl{padding:5px;margin-top:12px}
+html[data-skin=glass] .gl button{width:100%;min-height:56px;border:0;border-bottom:1px solid var(--hl);background:none;color:var(--tx);font:inherit;padding:0 13px;display:grid;grid-template-columns:22px 30px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start}
+html[data-skin=glass] .gl button:last-child{border-bottom:0}
+html[data-skin=glass] .gl button>span{font-size:15px;font-weight:500;color:var(--mu)}
+html[data-skin=glass] .gl b{font-size:16.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+html[data-skin=glass] .gl b.n{font-size:20px}
+html[data-skin=glass] .gl button.mine-t{background:var(--ac)!important;color:#fff;border-radius:23px;border-bottom-color:transparent}
+html[data-skin=glass] .gl button.mine-t>span{color:#fff}
+html[data-skin=glass] .gl .all{display:block;text-align:center;color:var(--act);font-weight:600;font-size:15px}
+html[data-skin=glass] .hcp{width:100%;margin-top:12px;min-height:80px;border:1px solid var(--gb);border-radius:28px;background:var(--gl);color:var(--tx);font:inherit;text-align:start;display:flex;align-items:center;gap:14px;padding:12px 16px}
+html[data-skin=glass] .hcp i{width:54px;height:54px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;flex:none}
+html[data-skin=glass] .hcp b{display:block;font-size:17px;font-weight:600}
+html[data-skin=glass] .hcp small{font-size:13.5px}
+/* ---------- قوايم الأعضاء والتيمات: زجاج واحد ---------- */
+html[data-skin=glass] .cd.jn{border-radius:0;margin-top:0;border-bottom:0;padding:13px 15px;border-top-color:var(--hl)}
+html[data-skin=glass] .cd.jn.j1{border-radius:28px 28px 0 0;border-top-color:var(--gb);margin-top:12px}
+html[data-skin=glass] .cd.jn.j9{border-radius:0 0 28px 28px;border-bottom:1px solid var(--gb)}
+html[data-skin=glass] .cd.jn.j1.j9{border-radius:28px}
+html[data-skin=glass] .jn .ms,html[data-skin=glass] .fmine .ms{border-top:0;padding-top:0;margin-top:8px;padding-inline-start:80px}
+html[data-skin=glass] .jn b,html[data-skin=glass] .fmine b{font-weight:600}
+html[data-skin=glass] .cd.act.fmine{background:var(--ac)!important;color:#fff;border-color:transparent;padding:18px;margin-top:12px;--mu:#D7F0EC;--act:#fff!important;--ng:#fff;--trk:rgba(255,255,255,.28);--ac2:#fff}
+html[data-skin=glass] .fmine .rk{color:#fff;font-size:19px}
+html[data-skin=glass] .fmine .pt{font-size:38px}
+html[data-skin=glass] .fmine .pb i{background:#fff}
+html[data-skin=glass] .fmine .chip{background:rgba(255,255,255,.2);color:#fff}
+/* ---------- المقارنة ---------- */
+html[data-skin=glass] .vsr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;margin:0 0 10px;padding:16px 6px 6px;border-radius:32px;background:var(--gl);border:1px solid var(--gb)}
+html[data-skin=glass] .vsr .cd.tm{background:none;border:0;padding:0 8px 8px;display:flex;flex-direction:column;align-items:center;margin:0;min-width:0}
+html[data-skin=glass] .vsr .cd+.cd{margin:0}
+html[data-skin=glass] .tm:before{display:none}
+html[data-skin=glass] .vsr .vsc{margin:56px 0 0;align-self:start;background:none;border:0;width:auto;height:auto;font-size:15px}
+html[data-skin=glass] .vsr .tm .nm3{font-size:17px;font-weight:600;color:var(--tx);line-height:1.35;overflow-wrap:anywhere;margin-top:8px}
+html[data-skin=glass] .vsr .tm .cp3{color:var(--mu);line-height:1.5}
+html[data-skin=glass] .vsr .tm .sc,html[data-skin=glass] .vsr .tm.b .sc{font-size:46px;line-height:1.2;color:var(--tx)}
+html[data-skin=glass] .vsr .mini2{width:100%;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:12.5px;border-top-color:var(--hl)}
+html[data-skin=glass] .gap1{min-height:46px;border-radius:99px;background:var(--solid);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;margin-bottom:10px;padding:4px 18px;text-align:center}
+html[data-skin=glass] .fd{padding:18px 16px 16px;margin-bottom:10px}
+html[data-skin=glass] .fd h4{margin:0;font-size:18px;font-weight:600}
+html[data-skin=glass] .fd p{margin:2px 0 14px;font-size:13px;color:var(--mu)}
+html[data-skin=glass] .fd-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;align-items:start}
+html[data-skin=glass] .fd-c{display:grid;gap:13px;min-width:0}
+html[data-skin=glass] .fd-r>span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:0 3px 5px}
+html[data-skin=glass] .fd-r b{font-size:14.5px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+html[data-skin=glass] .fd-r b.n{font-size:16.5px;overflow-wrap:normal}
+html[data-skin=glass] .fd-b{height:12px;border-radius:9px;background:var(--trk);display:flex;justify-content:flex-end}
+html[data-skin=glass] .fd-b i{display:block;height:100%;border-radius:9px;background:var(--ring)}
+html[data-skin=glass] .fd-c.z .fd-b{justify-content:flex-start}
+html[data-skin=glass] .fd-c.z .fd-b i{background:var(--gor)}
+html[data-skin=glass] .fd-s{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:48px;padding:0 16px;border:0;border-radius:99px;background:var(--ac);color:#fff;font:inherit;font-size:13.5px;width:100%}
+html[data-skin=glass] .fd-s.z{background:#A8430F}
+html[data-skin=glass] .fd-s b{font-size:18px;font-weight:600}
+/* ---------- الكبتنة ---------- */
+html[data-skin=glass] #capRoot .cp-st{background:var(--gl);color:var(--tx);border:1px solid var(--gb);border-radius:32px;margin-top:6px}
+html[data-skin=glass] #capRoot .cp-st:after{display:none}
+html[data-skin=glass] #capRoot .cp-st .k{color:var(--mu)}
+html[data-skin=glass] #capRoot .cp-cd{background:var(--solid)}
+html[data-skin=glass] #capRoot .cp-chip.ok{background:var(--ac);color:#fff}
+html[data-skin=glass] #capRoot .cp-chip.no{background:#A8430F;color:#fff}
+html[data-skin=glass] #capRoot .cp-blk{background:none;border:0;padding:0}
+html[data-skin=glass] #capRoot .cp-mem{display:grid;gap:4px;padding:8px;border-radius:28px;background:var(--gl);border:1px solid var(--gb)}
+html[data-skin=glass] #capRoot .cp-m{width:100%;min-height:54px;border:0;border-radius:22px;background:none;text-align:start;padding:8px 18px;font-size:16px;font-weight:500}
+html[data-skin=glass] #capRoot .cp-m.on{background:var(--ac);color:#fff}
+html[data-skin=glass] #capRoot .cp-in{border-radius:99px;height:52px}
+html[data-skin=glass] #capRoot .cp-step i{border-radius:50%}
+html[data-skin=glass] #capRoot .sd{margin:0}
+html[data-skin=glass] #capRoot .cp-ck,html[data-skin=glass] .tm-ck{background:var(--gl);border-color:var(--gb)}
+/* ---------- البطولات ---------- */
+html[data-skin=glass] .tm-rd,html[data-skin=glass] .tm-tie:not(.e),html[data-skin=glass] .tm-adm,html[data-skin=glass] .tm-du,html[data-skin=glass] .tm-stg,html[data-skin=glass] .tm-dr,html[data-skin=glass] .tm-note,html[data-skin=glass] .tm-info,html[data-skin=glass] .tm-tg,html[data-skin=glass] .tm-or{background:var(--gl);border-color:var(--gb)}
+html[data-skin=glass] .tm-rd,html[data-skin=glass] .tm-tie,html[data-skin=glass] .tm-adm,html[data-skin=glass] .tm-du,html[data-skin=glass] .tm-stg,html[data-skin=glass] .tm-tg{border-radius:24px}
+html[data-skin=glass] .tm-dr,html[data-skin=glass] .tm-note,html[data-skin=glass] .tm-info,html[data-skin=glass] .tm-or{border-radius:20px}
+html[data-skin=glass] .tm-dr.me{background:color-mix(in srgb,var(--ac) 18%,var(--gl));border-color:var(--ac)}
+html[data-skin=glass] .tm-gph:not(.sm){background:var(--ac);color:#fff}
+html[data-skin=glass] .tm-gph.sm{background:var(--hl)}
+html[data-skin=glass] .tm-champ{background:var(--ac);color:#fff;border-radius:28px}
+html[data-skin=glass] .tm-fx,html[data-skin=glass] .tm-tp+.tm-tp{border-top-color:var(--hl)}
+html[data-skin=glass] .tm-sc,html[data-skin=glass] .tm-dsc,html[data-skin=glass] .tm-cmp .big{background:var(--solid)}
+html[data-skin=glass] .tm-ml div:not(.h),html[data-skin=glass] .vs-sum div{background:var(--gl)}
+html[data-skin=glass] .vs-sum div{border-color:var(--gb);border-radius:22px}
+html[data-skin=glass] #tmModal .tc,html[data-skin=glass] #capAdm .tc,html[data-skin=glass] #pmModal .pc,html[data-skin=glass] #tour .tc{border-radius:32px;background:var(--dr)}
+html[data-skin=glass] #tour .ti:not(.lg){border-radius:50%;color:#fff}
+html[data-skin=glass] .tm-top+.cd,html[data-skin=glass] .tm-row+.cd{margin-top:12px}
+/* ---------- المزيد ---------- */
+html[data-skin=glass] .ac1{display:flex;align-items:center;gap:14px;width:100%;border:0;font:inherit;text-align:start;border-radius:32px;padding:18px 20px;background:var(--ac);color:#fff}
+html[data-skin=glass] .ac1 b{display:block;font-size:19px;font-weight:600}
+html[data-skin=glass] .ac1 small{font-size:14px}
+html[data-skin=glass] .ac2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+html[data-skin=glass] .ac2 button{min-height:92px;border-radius:26px;border:1px solid var(--gb);background:var(--gl);color:var(--tx);font:inherit;font-size:16px;font-weight:600;text-align:start;padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+html[data-skin=glass] .ac2 svg{color:var(--act)}
+html[data-skin=glass] .acg{border-radius:28px;background:var(--gl);border:1px solid var(--gb);padding:4px 18px}
+html[data-skin=glass] .acg button{width:100%;min-height:54px;border:0;border-top:1px solid var(--hl);background:none;color:var(--tx);font:inherit;font-size:15.5px;font-weight:500;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px}
+html[data-skin=glass] .acg button:first-child{border-top:0}
+html[data-skin=glass] .acg small{display:block;color:var(--mu);font-size:13px;font-weight:400}
+html[data-skin=glass] .acg svg{color:var(--mu);flex:none}
+/* ---------- شاشة الدخول ---------- */
+html[data-skin=glass] #splash{background:radial-gradient(420px 380px at 96% 4%,var(--b1),transparent 72%),radial-gradient(420px 400px at 0% 38%,var(--b2),transparent 72%),radial-gradient(460px 420px at 100% 92%,var(--b3),transparent 72%),var(--bg)}
+html[data-skin=glass] #splash .sp-t,html[data-skin=glass] #splash .gt,html[data-skin=glass] #splash .gt h2{color:var(--tx)}
+html[data-skin=glass] #splash .gt p,html[data-skin=glass] .gt-hi small,html[data-skin=glass] .gt-skip,html[data-skin=glass] .gt-link{color:var(--mu)}
+html[data-skin=glass] #splash .sp-ring{border-color:var(--ring)}
+html[data-skin=glass] #splash .sp-ring.b{border-color:var(--gor)}
+html[data-skin=glass] #splash .sp-bar{background:var(--trk)}
+html[data-skin=glass] #splash .sp-bar i{background:var(--ac)}
+html[data-skin=glass] #splash .gt-c{padding:22px 20px;border-radius:32px;background:var(--gl);border:1px solid var(--gb)}
+html[data-skin=glass] .gt-l{color:var(--act)}
+html[data-skin=glass] .gt-l i,html[data-skin=glass] .gt-go,html[data-skin=glass] .gt-av,html[data-skin=glass] #sheet .gt-go{background:var(--ac);color:#fff}
+html[data-skin=glass] .gt-l i{border-radius:50%}
+html[data-skin=glass] .gt-l+.sd{margin:0}
+html[data-skin=glass] #splash .sd{margin:0}
+html[data-skin=glass] .gt-go{margin-top:18px}
+html[data-skin=glass] .gt-pray{color:#fff;background:var(--ac);box-shadow:none;animation:none}
+html[data-skin=glass] .gt-ring{border-color:var(--ring)}
+html[data-skin=glass] .gt-flare{background:radial-gradient(circle,var(--b1),transparent 70%)}
+html[data-skin=glass] #trGate{background:var(--bg)!important;color:var(--tx)!important}
+html[data-skin=glass] #trGate button{background:var(--ac)!important;color:#fff!important;border-radius:99px!important}
+/* ---------- إصلاحات لكل الأشكال ---------- */
+.cd>.cam.up1{top:-42px;inset-inline-end:0}
+.cd>.cam.up1.sh{inset-inline-end:62px}
+.sec.hascam{min-height:34px}
+#drawer .dh{position:absolute;top:calc(8px + var(--safe-t));inset-inline-end:10px;padding:0;z-index:2}
+#drawer .dh>.mk,#drawer .dh>span{display:none}
+.ttg{display:none!important}
+.gap1:empty{display:none}

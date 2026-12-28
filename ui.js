@@ -16,7 +16,7 @@
 
   /* ---------- الأشكال ---------- */
   var SKINS = {
-    fresh: { name: "عصري", sub: "بلوكات ألوان وشريط تحت (فاتح وغامق)", mode: null, acc: null, sw: ["#5B3DF5", "#FF9B71", "#B9DDFF"] },
+    glass: { name: "زجاج ملوّن", sub: "كروت شفافة وألوان هادية (فاتح وغامق)", mode: null, acc: null, sw: ["#8FE3D4", "#FFC2A6", "#A9C8FF"] },
     classic: { name: "كلاسيك", sub: "الشكل الحالي", mode: null, acc: null, sw: ["#0B0F19", "#121826", "#5EEAD4"] },
     neon: { name: "نيون زجاجي", sub: "داكن بتوهّج", mode: "dark", acc: "#B8F34B", sw: ["#0A0E18", "#162040", "#B8F34B"] },
     gold: { name: "ذهبي فاخر", sub: "أسود ودهبي", mode: "dark", acc: "#D4AF37", sw: ["#0A0907", "#1B170D", "#D4AF37"] },
@@ -24,10 +24,9 @@
     pitch: { name: "ملعب فاتح", sub: "أخضر نضيف", mode: "light", acc: "#16A34A", sw: ["#F2F6F1", "#E9F1E8", "#22A35A"] }
   };
   function applySkin(k) { if (!SKINS[k]) k = "classic"; if (k === "classic") root.removeAttribute("data-skin"); else root.setAttribute("data-skin", k); }
-  /* الشكل الافتراضي: عصري. بيتفعّل مرة واحدة عند كل الناس، وبعدها أي حد يقدر يغيّره من "الشكل" */
+  /* الشكل الافتراضي: زجاج ملوّن (التفعيل لأول مرة في <head> بتاع index.html) */
   var FIRST_SKIN = false;
-  if (!LS.get("fc_fresh1")) { LS.set("fc_fresh1", "1"); LS.set("fc_skin", "fresh"); }
-  applySkin(LS.get("fc_skin") || "fresh");
+  applySkin(LS.get("fc_skin") || "glass");
 
   function hex(c) { var m = /^#?([0-9a-f]{6})$/i.exec((c || "").trim()); if (!m) return null; var n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
   function nearestAccent(target) {
@@ -273,7 +272,7 @@
     F.push("كل الأقسام", h, "launcher");
   }
   function openSkins() {
-    var cur = LS.get("fc_skin") || "fresh";
+    var cur = LS.get("fc_skin") || "glass";
     var h = '<p class="mut" style="margin:6px 4px 0">اختار الشكل اللي يريحك. الدارك واللايت والألوان لسه شغالين من القايمة.</p>';
     Object.keys(SKINS).forEach(function (k) {
       var s = SKINS[k];
@@ -304,14 +303,22 @@
     ["filter", "الفلاتر", "من زرار الفلاتر اختار مجموعتك ومسابقتك، وشغّل أو اقفل كابتن التيم، وكل الأرقام بتتغير على طول."],
     ["cam", "التصوير", "أي كارت أو جدول عليه كاميرا بتطلع منه صورة جاهزة تبعتها، وصور اللعيبة بتظهر فيها."]
   ];
+  /* "زجاج ملوّن" تنقّله مختلف، فخطواته مختلفة */
+  var CLASSIC = STEPS, GLASS = [
+    ["grid", "التطبيق بقى بشكل جديد", "5 أزرار تحت بدل القايمة الجانبية. هنعدّي عليهم في نص دقيقة."],
+    ["users", "الرئيسية", "تيمك وفاضله كام على الصدارة، ونقاطك وترتيبك. دوس على نقاطك تفتح تشكيلتك."],
+    ["chart", "الجولة", "التيمات والأعضاء واللاعيبة والملخص والتحويلات والتحليلات، كلهم تبويبات فوق."],
+    ["star", "الكبتنة والمقارنة", "اختار كابتن تيمك وأكّد، وقارن أي تيمين أو عضوين. البطولات جنب المقارنة."],
+    ["cam", "المزيد", "بروفايلك، الموسم، الفاتح والغامق، التصوير، وباقي الأدوات."]
+  ];
   var ti = 0;
   function tourHtml() {
     var s = STEPS[ti], last = ti === STEPS.length - 1;
     return '<div class="tc fc-pop"><div class="ti' + (ti === 0 ? " lg" : "") + '">' + (ti === 0 ? '<img src="logo.png" alt="">' : svg(s[0], 30)) + "</div><h3>" + s[1] + "</h3><p>" + s[2] + '</p><div class="td">' + STEPS.map(function (x, i) { return '<i class="' + (i <= ti ? "on" : "") + '"></i>'; }).join("") +
       '</div><div class="tr"><button class="btn b2" data-tour="skip">' + (last ? "إغلاق" : "تخطي") + '</button><button class="btn b1" data-tour="next">' + (last ? "يلا نبدأ" : "التالي") + "</button></div></div>";
   }
-  function startTour() { ti = 0; var d = $("#tour"); if (!d) { d = document.createElement("div"); d.id = "tour"; document.body.appendChild(d); } d.innerHTML = tourHtml(); }
-  function endTour() { var d = $("#tour"); if (d) d.remove(); LS.set("fc_tour", "1"); }
+  function startTour() { ti = 0; STEPS = root.getAttribute("data-skin") === "glass" ? GLASS : CLASSIC; var d = $("#tour"); if (!d) { d = document.createElement("div"); d.id = "tour"; document.body.appendChild(d); } d.innerHTML = tourHtml(); }
+  function endTour() { var d = $("#tour"); if (d) d.remove(); LS.set("fc_tour3", "1"); }
 
   /* ---------- سحب للتحديث ---------- */
   (function () {
@@ -349,13 +356,13 @@
     if (_ra) _ra();
     firstSkinSync();
     var ns = $("#drawer .ns");
-    if (ns && !$("#skn")) ns.insertAdjacentHTML("beforeend", '<button class="tl" id="skn">' + svg("brush", 20) + ' الشكل (عصري، نيون، ذهبي...)</button><button class="tl" id="tourb">' + svg("help", 20) + " جولة سريعة في التطبيق</button>");
+    if (ns && !$("#skn")) ns.insertAdjacentHTML("beforeend", '<button class="tl" id="skn">' + svg("brush", 20) + ' الشكل (زجاج، نيون، ذهبي...)</button><button class="tl" id="tourb">' + svg("help", 20) + " جولة سريعة في التطبيق</button>");
     var dr = $("#drawer");
     if (dr && !dr.querySelector(".fc-brand")) dr.insertAdjacentHTML("afterbegin", '<div class="fc-brand"><img src="logo.png" alt=""><div><b>Game Of Fantasy</b><small>مركز الفانتازي</small></div></div>');
     if (S.D) hideSplash();
     hero();
     enter();
-    if (S.D && !LS.get("fc_tour") && !$("#tour") && !$("#splash")) setTimeout(function () { if (!LS.get("fc_tour") && !$("#tour") && !$("#splash")) startTour(); }, 900);
+    if (S.D && !LS.get("fc_tour3") && !$("#tour") && !$("#splash")) setTimeout(function () { if (!LS.get("fc_tour3") && !$("#tour") && !$("#splash")) startTour(); }, 900);
   };
 
   var _click = R.click;
