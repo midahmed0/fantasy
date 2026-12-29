@@ -25,7 +25,7 @@
     if (CI.d !== S.D) { CI.d = S.D; CI.m = {}; var L = {}; ((S.D && S.D.members) || []).forEach(function (m) { L[m.team] = 1; }); Object.keys(L).sort().forEach(function (t, i) { CI.m[t] = i; }); }
     var i = CI.m[team]; if (i == null) { i = 0; for (var k = 0; k < String(team).length; k++) i = (i * 31 + String(team).charCodeAt(k)) >>> 0; }
     var c = PAL[i % PAL.length], nm = String(team).trim(), l = nm.replace(/^ال(?=\S{2})/, "").charAt(0) || "؟", P = "M25 2l21 6v20c0 13-9 21-21 26C13 49 4 41 4 28V8z";
-    return '<svg class="crs" width="' + s + '" height="' + Math.round(s * 1.12) + '" viewBox="0 0 50 56" aria-hidden="true"><path d="' + P + '" fill="' + c[0] + '"/><path d="M25 2l21 6v20c0 13-9 21-21 26z" fill="' + c[1] + '"/><path d="' + P + '" fill="none" stroke="#fff" stroke-width="2.5"/><text x="25" y="35" text-anchor="middle" font-size="22" font-weight="700" font-family="Rubik,sans-serif" fill="#fff">' + esc(l) + "</text></svg>";
+    return '<svg class="crs" width="' + s + '" height="' + Math.round(s * 1.12) + '" viewBox="0 0 50 56" aria-hidden="true"><path d="' + P + '" fill="' + c[0] + '"/><path d="M25 2l21 6v20c0 13-9 21-21 26z" fill="' + c[1] + '"/><path d="' + P + '" fill="none" stroke="#fff" stroke-width="2.5"/><text x="25" y="35" text-anchor="middle" font-size="22" font-weight="700" font-family="IBM Plex Sans Arabic,sans-serif" fill="#fff">' + esc(l) + "</text></svg>";
   }
 
   F.crest = crest;
