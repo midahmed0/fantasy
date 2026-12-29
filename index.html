@@ -633,7 +633,7 @@ document.addEventListener("click",function(e){
   var tb=t.closest("[data-tab]");if(tb){setTab(tb.getAttribute("data-tab"));return}
   if(t.closest("[data-close]")||t.closest("#scrim")){document.body.classList.remove("dro");return}
   var so=t.closest("[data-sort]");if(so){var p=so.getAttribute("data-sort").split(":");S.sort[p[0]]=p[1];save();render();return}
-  var ac=t.closest("[data-acc]");if(ac){S.acc=ac.getAttribute("data-acc");save();look();drawer();return}
+  var ac=t.closest("[data-acc]");if(ac){S.acc=ac.getAttribute("data-acc");save();look();render();return}
   var cm=t.closest("[data-cam]");if(cm){var c=cm.closest(".cd");capture(c,cm.getAttribute("data-cam"));return}
   var gs=t.closest("[data-gws]");if(gs){var n=Math.min(38,Math.max(1,S.gw+Number(gs.getAttribute("data-gws"))));if(n!==S.gw){S.gw=n;S.D=null;save();render();load(false)}return}
   if(t.closest("[data-gwp]")){openGw();return}
@@ -651,7 +651,7 @@ document.addEventListener("click",function(e){
     var bx=document.createElement("div");nodes.forEach(function(x){bx.appendChild(x.cloneNode(true))});
     capture(bx,(hd.textContent||"").replace(/الكل/g,"").trim()||$("#ttl").textContent);return}
   if(t.closest("#cp")){var vv=$("#view");if(R.flush)R.flush([vv]);capture(vv,$("#ttl").textContent);return}
-  if(t.closest("#th")){S.theme=S.theme==="dark"?"light":"dark";save();look();drawer();return}
+  if(t.closest("#th")){S.theme=S.theme==="dark"?"light":"dark";save();look();render();return}
   if(t.closest("#rf")){refreshLive(true);return}
   if(t.closest("#lnk")){navigator.clipboard&&navigator.clipboard.writeText(location.href.split("#")[0]).then(function(){toast("اتنسخ الرابط")});return}
   if(t.closest("#syn")){var k2=localStorage.getItem("fc_key")||prompt("مفتاح الأدمن (ADMIN_KEY):","");if(!k2)return;localStorage.setItem("fc_key",k2);var tm=prompt("اسم التيم لتحديثه لوحده، أو سيبه فاضي لكل التيمات:","");if(tm===null)return;toast("بيجيب الأعضاء من الليغات... ممكن ياخد شوية");api({api:"sync",key:k2,team:tm.trim()}).then(function(r){toast((r&&r.message)||"تم");if(r&&r.success)load(true)}).catch(function(){toast("تعذّر التحديث")});return}

@@ -184,7 +184,7 @@
     return h;
   }
   function closeAll() { S.stack.length = 0; F.paintSheet(); }
-  function hit(id) { var b = document.getElementById(id); if (b) b.click(); }
+  function hit(id) { if (id === "profb" && F.openProfile) { F.openProfile(); return; } var b = document.getElementById(id); if (b) b.click(); }
 
   var _click = R.click;
   R.click = function (e) {

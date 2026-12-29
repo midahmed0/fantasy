@@ -337,6 +337,7 @@
     if (p) h += '<button class="btn b2" id="pfClear" style="width:100%;margin-top:10px">مسح بروفايلي</button>';
     F.push("بروفايلي", h, "profile");
   }
+  F.openProfile = openProfile; /* كارت البروفايل في "المزيد" والرئيسية بيفتحها مباشرة */
   var _ra = R.afterRender;
   R.afterRender = function () {
     if (_ra) _ra();
