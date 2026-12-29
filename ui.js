@@ -287,6 +287,7 @@
       if (a === "search") F.openSearch();
       else if (a === "filters") F.openFilters();
       else if (a === "cmp2") { if (R.cmp2) R.cmp2(); }
+      else if (a === "wi" && F.openWI) F.openWI();
       else if (a === "wi" || a === "wa") { var b = $('[data-plus="' + a + '"]'); if (b) b.click(); else { F.setTab("plus"); F.toast("افتح التحليلات واضغط الزرار"); } }
       else if (a === "cam") { var c = $("#cp"); if (c) c.click(); }
       else if (a === "refresh") { var r = $("#rf"); if (r) r.click(); }

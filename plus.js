@@ -649,11 +649,28 @@ R.afterPlayer=function(id){
   if(FIXA&&FIXGW===S.gw){done(FIXA);return}var gw=S.gw;F.api({api:"fixtures",gw:gw}).then(function(x){FIXA=x||{};FIXGW=gw;done(FIXA)}).catch(function(){h.innerHTML='<p class="mut">تعذّر تحميل الماتشات</p>'})};
 
 /* ---------- ماذا لو / وضع العرض / مقارنة عضوين / تنبيه الصدارة / الديدلاين ---------- */
+/* بتعرض كل اللاعيبة: اللي لسه ماتشهم ماجاش/مانزلوش + اللي لعبوا أو بيلعبوا. (اللي ماتشه خلص ومالعبش مش بيظهر لأن نقطه مابتتحسبش) */
+var WS={f:"all",q:""};
+function wiNz(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ø/g,"o").trim()}
+function wiList(){
+  var st=ownership(WM()),q=wiNz(WS.q),A=[],B=[];
+  Object.keys(st).map(Number).filter(function(id){return st[id].own>0&&(!q||wiNz(P(id).n+" "+P(id).club).indexOf(q)>-1)})
+    .sort(function(a,b){return st[b].own-st[a].own||num(pPts(b))-num(pPts(a))})
+    .forEach(function(id){var s=pStat(id);if(s==="pending"||s==="live0")A.push(id);else if(s==="playing"||s==="played")B.push(id)});
+  var row=function(id){
+    var ch=S.WI[id]!=null,s=pStat(id),e=S.D.live.el[id],o=e?num(e[1]):0,tag=s==="playing"?" · بيلعب دلوقتي":s==="live0"?" · ماتشه شغال ولسه مانزلش":"";
+    return'<div class="row"><div class="grow"><b>'+esc(P(id).n)+"</b><small>"+st[id].own+" عضو · "+esc(P(id).club)+tag+(ch?' · <span class="up">الأصلي <span class="n">'+o+"</span></span>":"")+'</small></div><div class="wi"><button data-wi="'+id+':-1" aria-label="نقص نقطة">−</button><b class="n '+(ch?"up":"")+'">'+num(pPts(id))+'</b><button data-wi="'+id+':1" aria-label="زوّد نقطة">+</button></div></div>'};
+  var sec=function(n,L,em){return'<div class="sec"><span>'+n+" ("+L.length+")</span></div>"+(L.length?'<div class="cd" style="padding:4px 14px">'+L.map(row).join("")+"</div>":'<p class="mut" style="margin:4px 2px">'+(q?"مفيش لاعب بالاسم ده هنا.":em)+"</p>")};
+  return(WS.f!=="done"?sec("لسه مالعبوش",A,"مفيش لاعيبة لسه مالعبوش."):"")+(WS.f!=="todo"?sec("لعبوا",B,"لسه محدش لعب."):"")}
+function wiHtml(){
+  return'<div class="k" style="margin-bottom:10px">عدّل نقاط أي لاعب، لعب أو لسه، وشوف الترتيب هيتغير إزاي</div><input id="wiq" type="text" placeholder="ابحث عن لاعب أو نادي..." value="'+esc(WS.q)+'" autocomplete="off" style="width:100%;height:46px;padding:0 16px;margin-bottom:10px;border-radius:99px;border:1px solid var(--ln);background:var(--solid,var(--s1));color:var(--tx);font:inherit;font-size:16px"><div class="chips" style="margin-bottom:10px">'+[["all","الكل"],["todo","لسه مالعبوش"],["done","لعبوا"]].map(function(x){return'<button type="button" data-wif="'+x[0]+'" class="'+(WS.f===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+'</div><button class="btn b2" data-wireset style="width:100%">↺ رجّع كل حاجة</button><div id="wiL">'+wiList()+"</div>"}
 function wiSheet(){
   if(!live()){toast("حمّل اللايف الأول");return}
-  var wm=WM(),st=ownership(wm);
-  var L=Object.keys(st).map(Number).filter(function(id){var s=pStat(id);return st[id].own>0&&(s==="pending"||s==="live0"||s==="playing")}).sort(function(a,b){return st[b].own-st[a].own}).slice(0,40);
-  F.push("ماذا لو",'<div class="k" style="margin-bottom:8px">عدّل نقاط اللاعيبة اللي ماتشهم ماخلصش وشوف الترتيب هيتغير إزاي</div><button class="btn b2" data-wireset style="width:100%;margin-bottom:8px">↺ رجّع كل حاجة</button>'+(L.length?L.map(function(id){var ch=S.WI[id]!=null;return'<div class="row"><div class="grow"><b>'+esc(P(id).n)+"</b><small>"+st[id].own+" عضو · "+esc(P(id).club)+'</small></div><div class="wi"><button data-wi="'+id+':-1">−</button><b class="n '+(ch?"up":"")+'">'+num(pPts(id))+'</b><button data-wi="'+id+':1">+</button></div></div>'}).join(""):'<p class="mut">مفيش لاعيبة ماتشهم لسه ماخلصش.</p>'),"wi")}
+  WS={f:"all",q:""};F.push("ماذا لو",wiHtml(),"wi")}
+F.openWI=wiSheet;
+/* بيحدّث القايمة مكانها من غير ما يقفل الشيت أو يضيّع مكان السحب */
+function wiDraw(){var L=F.$("#wiL");if(L)L.innerHTML=wiList();var top=S.stack[S.stack.length-1];if(top&&top.kind==="wi")top.html=wiHtml()}
+R.input=(function(prev){return function(e){if(prev)prev(e);if(e.target.id==="wiq"){WS.q=e.target.value;wiDraw()}}})(R.input);
 var KI=null,KL=null;
 function stopKiosk(){clearInterval(KI);clearInterval(KL);KI=KL=null;document.body.classList.remove("kiosk");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 function toggleKiosk(){if(KI){stopKiosk();return}if(!S.D){toast("حمّل الجولة الأول");return}var tabs=["overview","teams","members"],i=0;document.body.classList.add("kiosk");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}F.setTab(tabs[0]);KI=setInterval(function(){i=(i+1)%tabs.length;F.setTab(tabs[i])},15000);KL=setInterval(function(){F.refreshLive(true)},120000);toast("وضع العرض شغال - دوس Esc للخروج")}
@@ -702,8 +719,9 @@ R.click=(function(prev){return function(e){
     if(S.tab==="plus"){var on=!!FAV[k][key],id=k+":"+key;[].forEach.call(document.querySelectorAll("#view [data-fav]"),function(b){if(b.getAttribute("data-fav")===id){b.classList.toggle("on",on);b.textContent=on?"★":"☆"}});
       var fe=document.querySelector("#view .pl-favs");if(fe)fe.outerHTML=cardFavs()}else F.render();return true}
   var pl=t.closest("[data-plus]");if(pl){var a=pl.getAttribute("data-plus");if(a==="search")F.openSearch();else if(a==="wi")wiSheet();else if(a==="kiosk")toggleKiosk();else if(a==="cmp2"){if(R.cmp2&&R.cmp2!==cmp2Sheet)R.cmp2();else cmp2Sheet()}else if(a==="wa"&&CTX)navigator.clipboard&&navigator.clipboard.writeText(waText(CTX)).then(function(){toast("اتنسخ الملخص - الصقه في الواتساب")});return true}
-  if(t.closest("[data-wireset]")){S.WI={};F.derive();wiSheet();F.render();return true}
-  var wb=t.closest("[data-wi]");if(wb){var q=wb.getAttribute("data-wi").split(":"),id=Number(q[0]);S.WI[id]=num(pPts(id))+Number(q[1]);F.derive();var top=F.$("#sheet").scrollTop;F.pop();wiSheet();F.$("#sheet").scrollTop=top;F.render();return true}
+  if(t.closest("[data-wireset]")){S.WI={};F.derive();wiDraw();F.render();return true}
+  var wf=t.closest("[data-wif]");if(wf){WS.f=wf.getAttribute("data-wif");F.$$("[data-wif]").forEach(function(x){x.classList.toggle("on",x===wf)});wiDraw();return true}
+  var wb=t.closest("[data-wi]");if(wb){var q=wb.getAttribute("data-wi").split(":"),id=Number(q[0]);S.WI[id]=num(pPts(id))+Number(q[1]);F.derive();wiDraw();F.render();return true}
   return false}})(R.click);
 R.change=(function(prev){return function(e){if(prev)prev(e);var t=e.target;
   if(t.id==="meSel"){LS.set("shwayaMe",t.value);F.render()}
