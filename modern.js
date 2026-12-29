@@ -186,6 +186,7 @@
   var reg = (window.__backLayers = window.__backLayers || []);
   function closeTop() {
     var m;
+    if (window.__sdrop && window.__sdrop.close && window.__sdrop.close()) return true; /* شاشة اختيار التيم/الاسم */
     var OV = ["#pmModal", "#tmModal", "#vsAdm", "#trlModal"];
     for (var oi = 0; oi < OV.length; oi++) { if ((m = $(OV[oi]))) { m.remove(); return true; } }
     var md = $("#modal"); if (md && md.classList.contains("show")) { md.classList.remove("show"); return true; }
@@ -208,7 +209,7 @@
   window.addEventListener("popstate", function (ev) {
     var st = ev.state || history.state;
     if (st && st.fc === 1) return; /* رجعنا للحارس (بعد go(1)) */
-    if (window.__fcGate) { stay(); return; }
+    if (window.__fcGate) { if (window.__sdrop && window.__sdrop.close) window.__sdrop.close(); stay(); return; }
     var handled = false;
     try { handled = closeTop(); } catch (e) { console.error(e); }
     if (handled) stay();

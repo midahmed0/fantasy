@@ -38,10 +38,13 @@
      قايمة منسدلة فيها بحث
      ===================================================================== */
   var REG = {};
+  /* على الموبايل: الخانة بتفتح شاشة اختيار فوق كل حاجة، مقاسها = المساحة الظاهرة فوق الكيبورد، فالقايمة دايمًا باينة وبتتسحب */
+  var TOUCH = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+  var SX = null; /* شاشة الاختيار المفتوحة */
   var SD = {
     html: function (id, o) {
       REG[id] = o;
-      return '<div class="sd" data-sd="' + id + '"><input class="sd-in" type="text" placeholder="' + esc(o.ph || "") + '" value="' + esc(o.value || "") + '" autocomplete="off"' + (o.disabled ? " disabled" : "") + '><div class="sd-list" hidden></div></div>';
+      return '<div class="sd" data-sd="' + id + '"><input class="sd-in" type="text" placeholder="' + esc(o.ph || "") + '" value="' + esc(o.value || "") + '" autocomplete="off"' + (TOUCH ? ' readonly inputmode="none"' : "") + (o.disabled ? " disabled" : "") + '><div class="sd-list" hidden></div></div>';
     },
     set: function (id, label) { var el = document.querySelector('[data-sd="' + id + '"] .sd-in'); if (el) el.value = label || ""; },
     enable: function (id, on, ph) { var el = document.querySelector('[data-sd="' + id + '"] .sd-in'); if (el) { el.disabled = !on; if (ph) el.placeholder = ph; } },
@@ -49,19 +52,63 @@
   };
   window.__sdrop = SD;
   function sdOf(el) { var w = el && el.closest && el.closest("[data-sd]"); return w ? { w: w, id: w.getAttribute("data-sd"), o: REG[w.getAttribute("data-sd")] } : null; }
-  function sdOpen(w, id, filter) {
-    var o = REG[id]; if (!o) return;
-    var L = w.querySelector(".sd-list"), opts = o.options() || [], q = nz(filter);
+  function sdRows(o, filter, max) {
+    var opts = o.options() || [], q = nz(filter);
     var f = q ? opts.filter(function (x) { return nz(x.l).indexOf(q) > -1 || nz(x.t).indexOf(q) > -1; }) : opts;
-    L.innerHTML = f.length ? f.slice(0, 80).map(function (x) {
+    return f.length ? f.slice(0, max).map(function (x) {
       return '<button type="button" class="sd-i" data-v="' + esc(x.v) + '" data-l="' + esc(x.l) + '"><span>' + esc(x.l) + "</span>" + (x.t ? "<i>" + esc(x.t) + "</i>" : "") + "</button>";
     }).join("") : '<div class="sd-e">مفيش نتايج</div>';
+  }
+  function sdOpen(w, id, filter) {
+    var o = REG[id]; if (!o) return;
+    var L = w.querySelector(".sd-list");
+    L.innerHTML = sdRows(o, filter, 80);
     L.hidden = false; w.classList.add("open");
   }
+  function sxFit() {
+    if (!SX) return;
+    var v = window.visualViewport;
+    SX.box.style.top = (v ? v.offsetTop : 0) + "px";
+    SX.box.style.height = (v ? v.height : window.innerHeight) + "px";
+  }
+  function sxClose() {
+    if (!SX) return false;
+    var x = SX, v = window.visualViewport; SX = null;
+    if (v) { v.removeEventListener("resize", sxFit); v.removeEventListener("scroll", sxFit); }
+    window.removeEventListener("resize", sxFit);
+    x.inp.blur(); x.el.remove();
+    return true;
+  }
+  function sxOpen(w, id) {
+    var o = REG[id]; if (!o || SX) return;
+    var ph = w.querySelector(".sd-in").placeholder, el = document.createElement("div");
+    el.className = "sdx"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", ph);
+    el.innerHTML = '<div class="sdx-b"><div class="sdx-h"><input class="sdx-in" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="' + esc(ph) + '"><button type="button" class="sdx-x">إلغاء</button></div><div class="sdx-l"></div></div>';
+    var inp = el.querySelector(".sdx-in"), L = el.querySelector(".sdx-l");
+    var draw = function () { L.innerHTML = sdRows(o, inp.value, 500); L.scrollTop = 0; };
+    /* السحب هنا للقايمة بس، مايوصلش لـ "اسحب للتحديث" */
+    ["touchstart", "touchmove", "touchend"].forEach(function (n) { el.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });
+    inp.addEventListener("input", draw);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var b = inp.value && L.querySelector(".sd-i"); if (b) b.click(); else inp.blur(); } else if (e.key === "Escape") sxClose(); });
+    el.addEventListener("click", function (e) {
+      if (e.target.closest(".sdx-x")) { sxClose(); return; }
+      var b = e.target.closest(".sd-i"); if (!b) return;
+      var val = b.getAttribute("data-v"), lab = b.getAttribute("data-l");
+      SD.set(id, lab); sxClose(); if (o.onPick) o.onPick(val, lab);
+    });
+    SX = { el: el, box: el.firstChild, inp: inp };
+    draw(); document.body.appendChild(el); sxFit();
+    var v = window.visualViewport;
+    if (v) { v.addEventListener("resize", sxFit); v.addEventListener("scroll", sxFit); }
+    window.addEventListener("resize", sxFit);
+    inp.focus({ preventScroll: true });
+  }
+  SD.close = sxClose;
   function sdClose() { $$(".sd.open").forEach(function (w) { w.classList.remove("open"); var l = w.querySelector(".sd-list"); if (l) l.hidden = true; }); }
   /* لما تلمس اختيار في القايمة، الفوكس بيروح للزرار. ماينفعش نقفل القايمة وقتها، وإلا الضغطة مش بتوصل (ده كان سبب إن الاختيار مش بيتداس). */
   document.addEventListener("focusin", function (e) {
     var s = sdOf(e.target);
+    if (TOUCH) return;
     if (s && e.target.classList.contains("sd-in")) { if (e.target.select) e.target.select(); sdOpen(s.w, s.id, ""); }
     else if (!s) sdClose();
   });
@@ -73,6 +120,8 @@
     var first = s.w.querySelector(".sd-i"); if (first) { e.preventDefault(); first.click(); }
   });
   document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".sdx")) return;
+    if (TOUCH) { var tp = sdOf(e.target); if (tp && e.target.classList.contains("sd-in") && !e.target.disabled) sxOpen(tp.w, tp.id); return; }
     var it = e.target.closest && e.target.closest(".sd-i");
     if (it) {
       var s = sdOf(it);
@@ -122,7 +171,15 @@
      بوابة الدخول (جوه شاشة اللوجو)
      ===================================================================== */
   var CSS = [
-    ".sd{position:relative;width:100%}",
+    /* [data-sd] علشان مايتلخبطش مع نقطة حالة اللاعب (.sd في index.html) اللي ارتفاعها 8px */
+    ".sd[data-sd]{display:block;position:relative;width:100%;height:auto;border-radius:0;margin:0}",
+    ".sdx{position:fixed;inset:0;z-index:300;background:var(--bg,#0b0f19);color:var(--tx,#eef2ff)}",
+    ".sdx-b{position:absolute;inset-inline:0;top:0;height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto}",
+    ".sdx-h{flex:none;display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid var(--ln,#2a3550)}",
+    ".sdx-in{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:99px;border:1.5px solid var(--ac,#5eead4);background:var(--solid,var(--s1,#111a33));color:inherit;font:inherit;font-size:16px;outline:none}",
+    ".sdx-x{flex:none;height:48px;padding:0 10px;border:0;background:none;color:var(--act,var(--ac,#5eead4));font:inherit;font-size:15px;font-weight:600}",
+    ".sdx-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 10px calc(12px + env(safe-area-inset-bottom,0px))}",
+    ".sdx-l .sd-i{min-height:48px;font-size:16px}",
     ".sd-in{width:100%;height:50px;padding:0 16px;border-radius:15px;border:1.5px solid var(--ln,#2a3550);background:var(--s1,#111a33);color:var(--tx,#eef2ff);font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}",
     ".sd-in:focus{border-color:var(--ac,#5eead4);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac,#5eead4) 20%,transparent)}.sd-in:disabled{opacity:.5}",
     ".sd-list{position:absolute;top:calc(100% + 6px);inset-inline:0;max-height:240px;overflow-y:auto;z-index:30;border-radius:15px;border:1.5px solid var(--ln,#2a3550);background:var(--s1,#111a33);box-shadow:0 18px 40px rgba(0,0,0,.45);padding:4px}",
